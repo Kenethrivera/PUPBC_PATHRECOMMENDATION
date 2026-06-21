@@ -206,3 +206,11 @@ html {
     background: #fff;
     border: 1px solid var(--border-fine);
 }
+
+.input-group>.btn {
+    z-index: 0;
+}
+
+.sub-grade {
+    border: 1px solid #ced4da;
+}

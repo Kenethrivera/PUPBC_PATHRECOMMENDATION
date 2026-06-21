@@ -86,63 +86,38 @@
                                         placeholder="Type custom strand profile name...">
                                 </div>
 
-                                <div class="row g-3 mb-4">
-                                    <div class="col-md-4">
-                                        <label class="form-label">Mathematics Grade</label>
-                                        <input type="number" class="form-control" id="mathScore" placeholder="e.g. 88"
-                                            min="70" max="100" required>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">Science Grade</label>
-                                        <input type="number" class="form-control" id="scienceScore"
-                                            placeholder="e.g. 91" min="70" max="100" required>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">English Profile</label>
-                                        <input type="number" class="form-control" id="englishScore"
-                                            placeholder="e.g. 86" min="70" max="100" required>
-                                    </div>
+                                <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Click the<strong> calculator icon </strong>beside each field to average your subjects.
+                                    </small>
                                 </div>
 
-                                <div class="p-3 mb-4 rounded-3"
-                                    style="background-color: var(--pup-gold-light); border: 1px solid var(--border-fine);">
-                                    <div class="d-flex gap-2 mb-2">
-                                        <i class="bi bi-calculator-fill text-maroon"></i>
-                                        <h6 class="mb-0 text-maroon font-weight-bold small text-uppercase"
-                                            style="letter-spacing: 0.05em;">
-                                            How to calculate your inputs
-                                        </h6>
+                                <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label">Mathematics Grade</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="mathScore" required>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="openGradeModal('mathScore')"><i
+                                                class="bi bi-calculator"></i></button>
                                     </div>
-
-                                    <p class="small text-muted mb-3" style="font-size: 0.85rem;">
-                                        <strong>Tip:</strong> If you had several subjects in one category, add their
-                                        final grades together and divide by the
-                                        number of subjects.
-                                        <br>
-                                        <span class="text-dark"><em>Example: (85 + 90) ÷ 2 =
-                                                <strong>87.5</strong></em></span>
-                                    </p>
-
-                                    <div class="row g-2 font-sans" style="font-size: 0.8rem;">
-                                        <div class="col-sm-4">
-                                            <strong class="text-dark d-block mb-1"><i
-                                                    class="bi bi-plus-slash-minus me-1"></i> Math:</strong>
-                                            <span class="text-muted">General Math, Stats & Probability, Business Math,
-                                                or Calculus.</span>
-                                        </div>
-                                        <div class="col-sm-4 border-start-sm ps-sm-3">
-                                            <strong class="text-dark d-block mb-1"><i class="bi bi-activity me-1"></i>
-                                                Science:</strong>
-                                            <span class="text-muted">Earth & Life, Physical Science, DRRR, or
-                                                specialized STEM subjects.</span>
-                                        </div>
-                                        <div class="col-sm-4 border-start-sm ps-sm-3">
-                                            <strong class="text-dark d-block mb-1"><i
-                                                    class="bi bi-chat-left-text me-1"></i> English:</strong>
-                                            <span class="text-muted">Oral Comm, Reading & Writing, 21st Century Lit, or
-                                                EAPP.</span>
-                                        </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Science Grade</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="scienceScore" required>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="openGradeModal('scienceScore')"><i
+                                                class="bi bi-calculator"></i></button>
                                     </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">English Grade</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="englishScore" required>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="openGradeModal('englishScore')"><i
+                                                class="bi bi-calculator"></i></button>
+                                    </div>
+                                </div>
                                 </div>
 
                                 <div class="d-grid mt-2">
@@ -161,6 +136,45 @@
                             <div id="resultsOutputDeck"></div>
                         </div>
 
+                    </div>
+                </div>
+                
+
+                <div class="modal fade" id="gradeCalcModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Calculate Average</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="alert alert-light border-start border-4 border-primary shadow-sm mb-3">
+                                    <h6 class="fw-bold text-primary mb-2">Tips for accurate results:</h6>
+                                    <small class="text-secondary">
+                                        Add all subjects belonging to the specific category. For example:
+                                    </small>
+                                    <ul class="list-unstyled mt-2 mb-0 small text-dark">
+                                        <li class="mb-1"><strong>Math:</strong> Pre-Calculus, Gen Math, Statistics</li>
+                                        <li class="mb-1"><strong>Science:</strong> Biology, Chemistry, Earth Science</li>
+                                        <li class="mb-1"><strong>English:</strong> Literature, Oral Communication</li>
+                                    </ul>
+                                </div>
+                                <div id="subjectInputs">
+                                    <div class="d-flex gap-2 mb-2 grade-row">
+                                        <input type="text" class="form-control" placeholder="Subject Name">
+                                        <input type="number" class="form-control sub-grade" placeholder="Grade">
+                                    </div>
+                                    <div class="d-flex gap-2 mb-2 grade-row">
+                                        <input type="text" class="form-control" placeholder="Subject Name">
+                                        <input type="number" class="form-control sub-grade" placeholder="Grade">
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary" onclick="addGradeField()">+ Add Subject</button>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-success" onclick="computeAndFill()">Compute & Save</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -281,6 +295,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

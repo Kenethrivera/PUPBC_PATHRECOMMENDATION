@@ -206,3 +206,84 @@ function populateBlueprintGroup(targetContainerId, collection) {
         </div>
     `).join('');
 }
+
+let targetFieldId = '';
+
+// Open the modal safely
+function openGradeModal(fieldId) {
+    targetFieldId = fieldId;
+    const modalElement = document.getElementById('gradeCalcModal');
+    
+    // getOrCreateInstance is the standard way to handle Bootstrap modals
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    modal.show();
+}
+
+// Close the modal safely
+function computeAndFill() {
+    const inputs = document.querySelectorAll('.sub-grade');
+    let sum = 0;
+    let count = 0;
+
+    inputs.forEach(input => {
+        const val = parseFloat(input.value);
+        if (!isNaN(val)) {
+            sum += val;
+            count++;
+        }
+    });
+
+    if (count > 0) {
+        const avg = (sum / count).toFixed(2);
+        document.getElementById(targetFieldId).value = avg;
+    }
+
+    // Hide the modal safely using the same instance mechanism
+    const modalElement = document.getElementById('gradeCalcModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+    if (modalInstance) {
+        modalInstance.hide();
+    }
+    
+    // Clear inputs for next time
+    inputs.forEach(i => i.value = '');
+}
+
+function addGradeField() {
+    const container = document.getElementById('subjectInputs');
+    
+    // Create the row container
+    const row = document.createElement('div');
+    row.className = 'd-flex gap-2 mb-2 grade-row';
+    
+    // Add the Subject Name and Grade inputs
+    row.innerHTML = `
+        <input type="text" class="form-control" placeholder="Subject Name">
+        <input type="number" class="form-control sub-grade" placeholder="Grade">
+    `;
+    
+    container.appendChild(row);
+}
+
+// 1. Listen for the modal to be hidden
+const modalElement = document.getElementById('gradeCalcModal');
+
+modalElement.addEventListener('hidden.bs.modal', function () {
+    resetModalFields();
+});
+
+// 2. The function to reset the content
+function resetModalFields() {
+    const container = document.getElementById('subjectInputs');
+    const rows = container.querySelectorAll('.grade-row');
+
+    // Keep only the first 2 rows (default state) and remove any extra rows added
+    for (let i = 2; i < rows.length; i++) {
+        rows[i].remove();
+    }
+
+    // Clear the values of the remaining input fields
+    container.querySelectorAll('input').forEach(input => {
+        input.value = '';
+    });
+}
