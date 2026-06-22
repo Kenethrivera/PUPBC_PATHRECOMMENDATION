@@ -6,14 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | PUPBC PathFinder</title>
 
-    <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-    <!-- Verbatim reference to your existing stylesheet -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -29,13 +24,15 @@
             </a>
             <div class="d-flex align-items-center">
                 <span class="text-white me-4 small"><i class="bi bi-person-circle me-1"></i> Admin User</span>
-                <a href="index.html" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-left me-1"></i>Back
-                    to Live Site</a>
+                <a href="index.html" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-box-arrow-left me-1"></i>Back to Live Site
+                </a>
             </div>
         </div>
     </nav>
 
     <main class="container py-5 min-vh-100">
+
         <!-- Header Section -->
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
@@ -48,74 +45,37 @@
             </button>
         </div>
 
+        <!-- Loading / Empty State -->
+        <div id="tableLoadingState" class="text-center py-5">
+            <div class="spinner-border text-secondary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-2 small">Loading programs from database...</p>
+        </div>
+
+        <div id="tableEmptyState" class="text-center py-5 d-none">
+            <i class="bi bi-inbox display-4 text-muted"></i>
+            <p class="text-muted mt-2">No programs found. Click <strong>Add New Program</strong> to get started.</p>
+        </div>
+
         <!-- Data Table Card -->
-        <div class="premium-card p-0 overflow-hidden">
+        <div class="premium-card p-0 overflow-hidden d-none" id="tableCard">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th scope="col" class="ps-4">Code</th>
+                            <th scope="col" class="ps-4" style="width: 110px;">Code</th>
                             <th scope="col">Program Title</th>
-                            <th scope="col">Department</th>
-                            <th scope="col">Ideal Tracks</th>
-                            <th scope="col" class="text-end pe-4">Actions</th>
+                            <th scope="col" style="width: 150px;">Department</th>
+                            <th scope="col" style="width: 220px;">Ideal Tracks</th>
+                            <th scope="col" class="text-end pe-4" style="width: 100px;">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="adminTableBody">
-                        <!-- Example Hardcoded Row (You will replace this with DB data later) -->
-                        <tr>
-                            <td class="ps-4"><span class="badge bg-secondary">BSIT</span></td>
-                            <td class="font-weight-medium">BS Information Technology</td>
-                            <td>Technology</td>
-                            <td><span class="skill-tag mb-0">TVL-ICT</span> <span class="skill-tag mb-0">STEM</span>
-                            </td>
-                            <td class="text-end pe-4">
-                                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" data-bs-toggle="modal"
-                                    data-bs-target="#programModal">
-                                    <i class="bi bi-pencil-square"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger" title="Delete" data-bs-toggle="modal"
-                                    data-bs-target="#deleteModal">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="ps-4"><span class="badge bg-secondary">BSCS</span></td>
-                            <td class="font-weight-medium">BS Computer Science</td>
-                            <td>Technology</td>
-                            <td><span class="skill-tag mb-0">STEM</span></td>
-                            <td class="text-end pe-4">
-                                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" data-bs-toggle="modal"
-                                    data-bs-target="#programModal">
-                                    <i class="bi bi-pencil-square"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger" title="Delete" data-bs-toggle="modal"
-                                    data-bs-target="#deleteModal">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="ps-4"><span class="badge bg-secondary">BSA</span></td>
-                            <td class="font-weight-medium">BS Accountancy</td>
-                            <td>Accountancy</td>
-                            <td><span class="skill-tag mb-0">ABM</span></td>
-                            <td class="text-end pe-4">
-                                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" data-bs-toggle="modal"
-                                    data-bs-target="#programModal">
-                                    <i class="bi bi-pencil-square"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger" title="Delete" data-bs-toggle="modal"
-                                    data-bs-target="#deleteModal">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <tbody id="adminTableBody"></tbody>
                 </table>
             </div>
         </div>
+
     </main>
 
     <!-- Create / Update Modal -->
@@ -152,6 +112,8 @@
                                     <option value="Accountancy">Accountancy</option>
                                     <option value="Humanities">Humanities</option>
                                     <option value="Media">Media</option>
+                                    <option value="Social Sciences">Social Sciences</option>
+                                    <option value="Education">Education</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -182,8 +144,8 @@
                 </div>
                 <div class="modal-footer bg-light border-top-0">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <!-- This button will submit to your backend database later -->
-                    <button type="submit" form="adminProgramForm" class="btn btn-premium">Save to Database</button>
+                    <button type="submit" form="adminProgramForm" class="btn btn-premium" id="saveBtn">Save to
+                        Database</button>
                 </div>
             </div>
         </div>
@@ -196,23 +158,73 @@
                 <div class="modal-body p-4 text-center">
                     <i class="bi bi-exclamation-triangle text-danger display-1 mb-3"></i>
                     <h4 class="text-dark font-serif">Are you sure?</h4>
-                    <p class="text-muted">Do you really want to delete this program from the database? This action
-                        cannot be undone.</p>
+                    <p class="text-muted">Do you really want to delete <strong id="deleteTargetName"></strong> from the
+                        database? This action cannot be undone.</p>
                     <div class="mt-4 d-flex justify-content-center gap-2">
                         <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger px-4">Yes, Delete It</button>
+                        <button type="button" class="btn btn-danger px-4" id="confirmDeleteBtn">Yes, Delete It</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         let adminCatalog = [];
         let deleteTargetId = null;
 
+        // ── Helpers ──────────────────────────────────────────
+        function showLoading() {
+            document.getElementById('tableLoadingState').classList.remove('d-none');
+            document.getElementById('tableEmptyState').classList.add('d-none');
+            document.getElementById('tableCard').classList.add('d-none');
+        }
+
+        function showTable(hasRows) {
+            document.getElementById('tableLoadingState').classList.add('d-none');
+            if (hasRows) {
+                document.getElementById('tableEmptyState').classList.add('d-none');
+                document.getElementById('tableCard').classList.remove('d-none');
+            } else {
+                document.getElementById('tableEmptyState').classList.remove('d-none');
+                document.getElementById('tableCard').classList.add('d-none');
+            }
+        }
+
+        function buildStrandTags(strandStr) {
+            if (!strandStr) return '<span class="text-muted small">—</span>';
+            return '<div style="display:flex;flex-wrap:wrap;gap:4px;">' +
+                strandStr.split(',').map(s =>
+                    `<span class="skill-tag">${s.trim()}</span>`
+                ).join('') +
+                '</div>';
+        }
+
+        function buildActionButtons(id, title) {
+            return `
+                <div class="d-flex justify-content-end gap-2">
+                    <button
+                        class="btn btn-sm btn-outline-primary"
+                        style="width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;"
+                        title="Edit"
+                        onclick="openEditModal(${id})">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <button
+                        class="btn btn-sm btn-outline-danger"
+                        style="width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;"
+                        title="Delete"
+                        onclick="confirmDelete(${id}, '${title.replace(/'/g, "\\'")}')">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                </div>`;
+        }
+
+        // ── Load Table ────────────────────────────────────────
         async function loadAdminTable() {
+            showLoading();
             try {
                 const response = await fetch('backend.php?action=get_programs');
                 const result = await response.json();
@@ -222,108 +234,129 @@
                     const tableBody = document.getElementById('adminTableBody');
                     tableBody.innerHTML = '';
 
-                    result.data.forEach(prog => {
-                        const strandTags = prog.ideal_strand.split(',').map(s =>
-                            `<span class="skill-tag mb-0">${s.trim()}</span>`
-                        ).join(' ');
+                    if (result.data.length === 0) {
+                        showTable(false);
+                        return;
+                    }
 
+                    result.data.forEach(prog => {
                         tableBody.innerHTML += `
                             <tr>
                                 <td class="ps-4"><span class="badge bg-secondary">${prog.course_code}</span></td>
-                                <td class="font-weight-medium">${prog.title}</td>
-                                <td>${prog.department}</td>
-                                <td>${strandTags}</td>
-                                <td class="text-end pe-4">
-                                    <button class="btn btn-sm btn-outline-primary me-1" title="Edit" onclick="openEditModal(${prog.id})">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-danger" title="Delete" onclick="confirmDelete(${prog.id})">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                        `;
+                                <td>${prog.title}</td>
+                                <td class="text-muted">${prog.department}</td>
+                                <td>${buildStrandTags(prog.ideal_strand)}</td>
+                                <td class="pe-4">${buildActionButtons(prog.id, prog.title)}</td>
+                            </tr>`;
                     });
+
+                    showTable(true);
+                } else {
+                    showTable(false);
                 }
             } catch (error) {
                 console.error("Database connection error:", error);
+                showTable(false);
             }
         }
 
-        loadAdminTable();
-
+        // ── Add Modal ─────────────────────────────────────────
         function openAddModal() {
             document.getElementById('modalTitle').innerText = 'Add New Program';
-            document.getElementById('programId').value = ''; // Clear ID
+            document.getElementById('saveBtn').innerText = 'Save to Database';
+            document.getElementById('programId').value = '';
             document.getElementById('adminProgramForm').reset();
         }
 
+        // ── Edit Modal ────────────────────────────────────────
         function openEditModal(id) {
             const prog = adminCatalog.find(p => parseInt(p.id) === id);
             if (!prog) return;
 
             document.getElementById('modalTitle').innerText = 'Edit Program';
+            document.getElementById('saveBtn').innerText = 'Update Program';
             document.getElementById('programId').value = prog.id;
-
             document.getElementById('formCode').value = prog.course_code;
             document.getElementById('formTitle').value = prog.title;
             document.getElementById('formDept').value = prog.department;
-            document.getElementById('formBoard').value = prog.board_exam;
+            document.getElementById('formBoard').value = prog.board_exam ?? '';
             document.getElementById('formStrand').value = prog.ideal_strand;
-            document.getElementById('formSkills').value = prog.required_skills;
+            document.getElementById('formSkills').value = prog.required_skills ?? '';
             document.getElementById('formDesc').value = prog.description;
 
             new bootstrap.Modal(document.getElementById('programModal')).show();
         }
 
+        // ── Save (Add or Update) ──────────────────────────────
         document.getElementById('adminProgramForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
             const id = document.getElementById('programId').value;
-            const actionType = id ? 'update_program' : 'add_program'; // Decide whether to Add or Edit
+            const actionType = id ? 'update_program' : 'add_program';
+            const saveBtn = document.getElementById('saveBtn');
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
 
             const payload = {
                 id: id,
-                code: document.getElementById('formCode').value,
-                title: document.getElementById('formTitle').value,
+                code: document.getElementById('formCode').value.trim(),
+                title: document.getElementById('formTitle').value.trim(),
                 dept: document.getElementById('formDept').value,
-                board: document.getElementById('formBoard').value,
-                strand: document.getElementById('formStrand').value,
-                skills: document.getElementById('formSkills').value,
-                desc: document.getElementById('formDesc').value
+                board: document.getElementById('formBoard').value.trim(),
+                strand: document.getElementById('formStrand').value.trim(),
+                skills: document.getElementById('formSkills').value.trim(),
+                desc: document.getElementById('formDesc').value.trim()
             };
 
-            await fetch(`backend.php?action=${actionType}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
+            try {
+                await fetch(`backend.php?action=${actionType}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error('Save error:', err);
+            }
 
-            // Hide modal and refresh table
             bootstrap.Modal.getInstance(document.getElementById('programModal')).hide();
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = id ? 'Update Program' : 'Save to Database';
             loadAdminTable();
         });
 
-        // 5. Delete Logic
-        function confirmDelete(id) {
+        // ── Delete ────────────────────────────────────────────
+        function confirmDelete(id, title) {
             deleteTargetId = id;
+            document.getElementById('deleteTargetName').innerText = title;
             new bootstrap.Modal(document.getElementById('deleteModal')).show();
         }
 
-        // Wire up the "Yes, Delete It" button inside the delete modal
-        document.querySelector('#deleteModal .btn-danger').addEventListener('click', async function () {
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async function () {
             if (!deleteTargetId) return;
 
-            await fetch('backend.php?action=delete_program', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: deleteTargetId })
-            });
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Deleting...';
 
-            // Hide modal and refresh table
+            try {
+                await fetch('backend.php?action=delete_program', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: deleteTargetId })
+                });
+            } catch (err) {
+                console.error('Delete error:', err);
+            }
+
             bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+            this.disabled = false;
+            this.innerHTML = 'Yes, Delete It';
+            deleteTargetId = null;
             loadAdminTable();
         });
+
+        // ── Init ──────────────────────────────────────────────
+        loadAdminTable();
     </script>
 </body>
 
