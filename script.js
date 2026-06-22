@@ -1,13 +1,34 @@
-// hardcoded course data
-const centralizedCatalog = [
-    { id: 1, code: 'BSIT', title: 'BS Information Technology', college: 'Technology', desc: 'Focuses on critical installation, software deployment, custom logic design, cloud scaling infrastructure operations, and systematic network troubleshooting metrics.', skills: ['Critical Thinking', 'Problem Solving', 'Logic'], idealStrand: 'TVL-ICT, STEM', board: 'No Qualification Required' },
-    { id: 2, code: 'BSCS', title: 'BS Computer Science', college: 'Technology', desc: 'Deep dive into computational mathematics theory, predictive algorithm design structure, discrete logic structures, and advanced systems engine creation frameworks.', skills: ['Advanced Math', 'Algorithm Structure', 'Data Structures'], idealStrand: 'STEM', board: 'No Qualification Required' },
-    { id: 3, code: 'BSCE', title: 'BS Civil Engineering', college: 'Engineering', desc: 'Comprehensive structural analysis engineering, mathematical load metrics, material science optimization, urban grid layout design workflows.', skills: ['Physics Foundations', 'Advanced Math', 'Spatial Optimization'], idealStrand: 'STEM', board: 'Professional Board Required' },
-    { id: 4, code: 'BSA', title: 'BS Accountancy', college: 'Accountancy', desc: 'Rigorous structural audit mechanics, public financial reporting parameters, system taxation laws compliance, corporate accounting strategy matrices.', skills: ['Attention to Detail', 'Quantitative Logic', 'System Auditing'], idealStrand: 'ABM', board: 'CPA Licensure Required' },
-    { id: 5, code: 'BABR', title: 'BA Broadcasting', college: 'Media', desc: 'Mass media structural design, script execution, creative digital narrative production mechanics, real-time communication delivery processes.', skills: ['Oral Delivery', 'Creative Direction', 'Writing Engine'], idealStrand: 'HUMSS', board: 'No Qualification Required' },
-    { id: 6, code: 'BSPSY', title: 'BS Psychology', college: 'Humanities', desc: 'Scientific evaluation profiles, mental metric research processes, experimental validation benchmarks, human development assessment operations.', skills: ['Empathy Profiles', 'Statistical Analysis', 'Human Metrics'], idealStrand: 'HUMSS, STEM', board: 'Psychometrician Board Exam' }
-];
+// Global variable to hold our database data
+let centralizedCatalog = [];
 
+// Fetch data from PHP when the page loads
+async function fetchProgramsFromDatabase() {
+    try {
+        const response = await fetch('backend.php?action=get_programs');
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            // Map the database column names to match your existing JS structure
+            centralizedCatalog = result.data.map(dbRow => ({
+                id: parseInt(dbRow.id),
+                code: dbRow.course_code,
+                title: dbRow.title,
+                college: dbRow.department,
+                desc: dbRow.description,
+                skills: dbRow.required_skills.split(',').map(s => s.trim()), 
+                idealStrand: dbRow.ideal_strand,
+                board: dbRow.board_exam
+            }));
+            console.log("Programs loaded from database successfully.");
+        }
+    } catch (error) {
+        console.error("Error fetching programs:", error);
+        fireAlertToast("Failed to connect to the database.", "danger");
+    }
+}
+
+// Call the function as soon as the file loads
+fetchProgramsFromDatabase();
 // SPA (single page app router)
 const navigationMap = ['home', 'explorer', 'guide'];
 function navigate(targetView) {
@@ -72,12 +93,10 @@ document.getElementById('assessmentForm').addEventListener('submit', function (e
 
     const selectedTrack = document.getElementById('strandInput').value === 'Other' ? document.getElementById('customStrand').value : document.getElementById('strandInput').value;
 
-    // Fallback 
     const scoreMath = parseInt(document.getElementById('mathScore').value) || 0;
     const scoreScience = parseInt(document.getElementById('scienceScore').value) || 0;
     const scoreEnglish = parseInt(document.getElementById('englishScore').value) || 0;
 
-    // grade range (for validation of input)
     if (scoreMath < 0 || scoreMath > 100 || scoreScience < 0 || scoreScience > 100 || scoreEnglish < 0 || scoreEnglish > 100) {
         fireAlertToast("Please enter logical grade variants between 0 and 100.", "danger");
         return;
@@ -85,7 +104,6 @@ document.getElementById('assessmentForm').addEventListener('submit', function (e
 
     fireAlertToast("Processing core grade parameters...", "success");
 
-    // recommendation logic 
     let matchingPool = [];
 
     if ((selectedTrack === 'STEM' || scoreMath >= 90) && scoreMath >= 85 && scoreScience >= 85) {
@@ -108,7 +126,6 @@ document.getElementById('assessmentForm').addEventListener('submit', function (e
         matchingPool.push({ title: "BS Entrepreneurship", framework: "A highly resilient path offering balanced strategic execution variables applicable across any track." });
     }
 
-    // output
     const outputElement = document.getElementById('resultsOutputDeck');
     outputElement.innerHTML = matchingPool.slice(0, 3).map((item, index) => `
         <div class="p-3 mb-3 rounded-3 bg-light result-stripe border-0 text-start">
@@ -120,6 +137,21 @@ document.getElementById('assessmentForm').addEventListener('submit', function (e
 
     document.getElementById('recommenderBox').classList.add('d-none');
     document.getElementById('assessmentResultsBox').classList.remove('d-none');
+    const topMatch = matchingPool.length > 0 ? matchingPool[0].title : "Unknown";
+
+    fetch('backend.php?action=log_assessment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            strand: selectedTrack,
+            math: scoreMath,
+            science: scoreScience,
+            english: scoreEnglish,
+            top_course: topMatch
+        })
+    }).then(res => res.json())
+      .then(data => console.log("Database response:", data.message))
+      .catch(err => console.error("Failed to log assessment:", err));
 });
 
 
